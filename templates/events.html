@@ -1,0 +1,67 @@
+<!-- templates/events.html -->
+{% extends "base.html" %}
+{% block content %}
+<h2>Реестр событий безопасности</h2>
+<form id="filter-form" class="row mb-4 g-2">
+    <!-- Левая часть: Фильтры -->
+    <div class="col-md-9">
+        <div class="row g-2">
+            <!-- Верхний ряд: Пользователь, Уровень, Тип события -->
+            <div class="col-md-4">
+                <input type="text" name="user" class="form-control" placeholder="Пользователь">
+            </div>
+            <div class="col-md-4">
+                <select name="severity" class="form-select">
+                    <option value="">Любой уровень</option>
+                    <option value="low">Низкий</option>
+                    <option value="medium">Средний</option>
+                    <option value="high">Высокий</option>
+                </select>
+            </div>
+            <div class="col-md-4">
+                <input type="text" name="event_type" class="form-control" placeholder="Тип события">
+            </div>
+        </div>
+        <div class="row g-2 mt-2">
+            <!-- Нижний ряд: Период времени (Начало и Конец) -->
+            <div class="col-md-6">
+                <label for="start_time" class="visually-hidden">Начало</label>
+                <input type="datetime-local" name="start_time" id="start_time" class="form-control form-control-sm" title="Начало периода">
+            </div>
+            <div class="col-md-6">
+                <label for="end_time" class="visually-hidden">Конец</label>
+                <input type="datetime-local" name="end_time" id="end_time" class="form-control form-control-sm" title="Конец периода">
+            </div>
+        </div>
+    </div>
+
+    <!-- Правая часть: Кнопки -->
+    <div class="col-md-3 d-flex flex-column gap-2 align-items-stretch">
+        <button type="submit" class="btn btn-primary w-100">Применить</button>
+        <div class="d-flex gap-2">
+            <button type="button" class="btn btn-outline-secondary flex-fill" onclick="exportEvents('json')">JSON</button>
+            <button type="button" class="btn btn-outline-secondary flex-fill" onclick="exportEvents('csv')">CSV</button>
+        </div>
+    </div>
+</form>
+
+<div class="table-responsive">
+    <table class="table table-striped" id="events-table">
+        <thead>
+            <tr>
+                <th>Время</th>
+                <th>Хост</th>
+                <th>Пользователь</th>
+                <th>Серьёзность</th>
+                <th>Тип события</th>
+                <th>Процесс</th>
+                <th style="display: none;">ID</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- Заполняется через JS -->
+        </tbody>
+    </table>
+</div>
+<script src="/static/dashboard.js"></script>
+{% endblock %}

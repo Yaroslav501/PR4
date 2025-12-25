@@ -1,0 +1,117 @@
+<!-- templates/event_detail.html -->
+{% extends "base.html" %}
+{% block content %}
+<h2>Детали события</h2>
+
+<div class="card">
+    <div class="card-header">
+        <strong>ID события:</strong> {{ event._id }}
+    </div>
+    <div class="card-body">
+        <dl class="row">
+            <dt class="col-sm-3">Временная метка:</dt>
+            <dd class="col-sm-9">{{ event.timestamp }}</dd>
+
+            <dt class="col-sm-3">Хост:</dt>
+            <dd class="col-sm-9">{{ event.hostname }}</dd>
+
+            <dt class="col-sm-3">Пользователь:</dt>
+            <dd class="col-sm-9">{{ event.user }}</dd>
+
+            <dt class="col-sm-3">Серьезность:</dt>
+            <dd class="col-sm-9">{{ event.severity }}</dd>
+
+            <dt class="col-sm-3">Тип события:</dt>
+            <dd class="col-sm-9">{{ event.event_type }}</dd>
+
+            <dt class="col-sm-3">Процесс:</dt>
+            <dd class="col-sm-9">{{ event.process }}</dd>
+
+            <dt class="col-sm-3">Команда:</dt>
+            <dd class="col-sm-9">{{ event.command or '—' }}</dd>
+
+            <dt class="col-sm-3">Источник:</dt>
+            <dd class="col-sm-9">{{ event.source }}</dd>
+
+            <dt class="col-sm-3">Raw Log:</dt>
+            <dd class="col-sm-9"><pre class="bg-light p-2 rounded">{{ event.raw_log }}</pre></dd>
+        </dl>
+    </div>
+    <div class="card-footer">
+        <a href="/events" class="btn btn-secondary">Назад к реестру</a>
+    </div>
+</div>
+
+<script>
+    // Функция для получения данных события с сервера
+    async function loadEventDetails(eventId) {
+        const url = `/api/event/${eventId}`;
+        try {
+            const resp = await fetch(url, {
+                headers: { "Authorization": "Basic " + btoa("admin:65890708") }
+            });
+            if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+            const event = await resp.json();
+            renderEventDetails(event);
+        } catch (e) {
+            console.error("Ошибка загрузки деталей события:", e);
+            document.getElementById('event-content').innerHTML = `<div class="alert alert-danger">Ошибка: ${e.message}</div>`;
+        }
+    }
+
+    // Функция для отрисовки деталей события
+    function renderEventDetails(event) {
+        const content = document.getElementById('event-content');
+        // JS
+        content.innerHTML = `
+            <div class="card">
+                <div class="card-header">
+                    <strong>ID события:</strong> ${event._id}
+                </div>
+                <div class="card-body">
+                    <dl class="row">
+                        <dt class="col-sm-3">Временная метка:</dt>
+                        <dd class="col-sm-9">${event.timestamp}</dd>
+
+                        <dt class="col-sm-3">Хост:</dt>
+                        <dd class="col-sm-9">${event.hostname}</dd>
+
+                        <dt class="col-sm-3">Пользователь:</dt>
+                        <dd class="col-sm-9">${event.user}</dd>
+
+                        <dt class="col-sm-3">Серьезность:</dt>
+                        <dd class="col-sm-9">${event.severity}</dd>
+
+                        <dt class="col-sm-3">Тип события:</dt>
+                        <dd class="col-sm-9">${event.event_type}</dd>
+
+                        <dt class="col-sm-3">Процесс:</dt>
+                        <dd class="col-sm-9">${event.process}</dd>
+
+                        <dt class="col-sm-3">Команда:</dt>
+                        <dd class="col-sm-9">${event.command || '—'}</dd>
+
+                        <dt class="col-sm-3">Источник:</dt>
+                        <dd class="col-sm-9">${event.source}</dd>
+
+                        <dt class="col-sm-3">Raw Log:</dt>
+                        <dd class="col-sm-9"><pre class="bg-light p-2 rounded">${event.raw_log}</pre></dd>
+                    </dl>
+                </div>
+                <div class="card-footer">
+                    <a href="/events" class="btn btn-secondary">Назад к реестру</a>
+                </div>
+            </div>
+        `;
+    }
+
+    // Загружаем данные при загрузке страницы
+    document.addEventListener('DOMContentLoaded', () => {
+        const eventId = window.location.pathname.split('/').pop(); // Получаем ID из URL
+        if (eventId) {
+            loadEventDetails(eventId);
+        }
+    });
+</script>
+{% endblock %}
+

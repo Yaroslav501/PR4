@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% block content %}
+<div id="dashboard-content">
+    <h2>Дашборд мониторинга</h2>
+
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h3 id="total-events">—</h3>
+                    <p class="text-muted">Всего событий</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Активные агенты -->
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">Активные агенты</div>
+                <ul class="list-group list-group-flush" id="active-agents"></ul>
+            </div>
+        </div>
+
+        <!-- Последние входы -->
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">Последние входы</div>
+                <ul class="list-group list-group-flush" id="last-logins"></ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-4">
+        <!-- Хосты -->
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header">Хосты</div>
+                <ul class="list-group list-group-flush" id="hosts-list"></ul>
+            </div>
+        </div>
+
+        <!-- Топ пользователей -->
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header">Топ пользователей</div>
+                <ul class="list-group list-group-flush" id="top-users"></ul>
+            </div>
+        </div>
+
+        <!-- Топ процессов -->
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header">Топ процессов</div>
+                <ul class="list-group list-group-flush" id="top-processes"></ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-4">
+        <!-- События по severity -->
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">События по серьёзности</div>
+                <div class="card-body">
+                    <canvas id="severityChart" height="200"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- График событий во времени -->
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">События по часам</div>
+                <div class="card-body">
+                    <canvas id="hourlyChart" height="200"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Топ событий по типу -->
+    <div class="row mt-4">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header">Топ событий по типу</div>
+                <div class="card-body">
+                    <canvas id="eventTypesChart" height="200"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="/static/dashboard.js"></script>
+{% endblock %}
